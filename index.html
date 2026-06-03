@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="description" content="Apps por Danzelote — herramientas útiles y gratuitas." />
+  <title>Danzelote — Apps</title>
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2365652978614807" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg:       #f2f2f7;
+      --surface:  #ffffff;
+      --label:    #000000;
+      --label2:   rgba(60,60,67,0.6);
+      --label3:   rgba(60,60,67,0.3);
+      --sep:      rgba(60,60,67,0.18);
+      --fill:     rgba(120,120,128,0.12);
+      --blue:     #007AFF;
+      --font:     -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #000000;
+        --surface: #1c1c1e;
+        --label:   #ffffff;
+        --label2:  rgba(235,235,245,0.6);
+        --label3:  rgba(235,235,245,0.3);
+        --sep:     rgba(84,84,88,0.65);
+        --fill:    rgba(120,120,128,0.2);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--label);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 480px;
+      padding-bottom: env(safe-area-inset-bottom, 24px);
+    }
+
+    /* ── Header ── */
+    .header {
+      padding: max(56px, env(safe-area-inset-top, 20px)) 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-avatar {
+      width: 54px; height: 54px; border-radius: 14px;
+      background: linear-gradient(135deg, #5856d6, #af52de);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+    }
+    .header-name {
+      font-size: 28px; font-weight: 700; letter-spacing: -0.8px; line-height: 1;
+    }
+    .header-sub {
+      font-size: 13px; color: var(--label2); margin-top: 3px;
+    }
+
+    /* ── Section ── */
+    .section { margin: 24px 0 0; }
+    .section-title {
+      font-size: 13px; color: var(--label2);
+      text-transform: uppercase; letter-spacing: 0.4px;
+      padding: 0 20px 8px;
+    }
+    .section-group {
+      margin: 0 16px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* ── App Row ── */
+    .app-row {
+      display: flex; align-items: center;
+      padding: 12px 16px; gap: 14px;
+      text-decoration: none; color: inherit;
+      cursor: pointer;
+      transition: background .15s;
+      position: relative;
+    }
+    .app-row:active { background: var(--fill); }
+    .app-row + .app-row::before {
+      content: ''; position: absolute; top: 0; left: 74px; right: 0;
+      height: 0.5px; background: var(--sep);
+    }
+    .app-icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      flex-shrink: 0; object-fit: cover;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .app-icon-placeholder {
+      width: 50px; height: 50px; border-radius: 12px;
+      flex-shrink: 0; display: flex; align-items: center;
+      justify-content: center; font-size: 24px;
+    }
+    .app-info { flex: 1; min-width: 0; }
+    .app-name {
+      font-size: 17px; font-weight: 600; color: var(--label);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .app-desc {
+      font-size: 13px; color: var(--label2); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .app-badge {
+      font-size: 12px; font-weight: 600; color: #fff;
+      background: var(--blue); border-radius: 99px;
+      padding: 3px 10px; flex-shrink: 0;
+    }
+    .chevron {
+      color: var(--sep); flex-shrink: 0; margin-left: 4px;
+    }
+
+    /* ── About section ── */
+    .about-group {
+      margin: 0 16px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .about-row {
+      display: flex; align-items: center;
+      padding: 12px 16px; gap: 12px;
+      text-decoration: none; color: inherit;
+      position: relative;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .about-row:active { background: var(--fill); }
+    .about-row + .about-row::before {
+      content: ''; position: absolute; top: 0; left: 16px; right: 0;
+      height: 0.5px; background: var(--sep);
+    }
+    .about-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .about-label {
+      font-size: 17px; color: var(--label); flex: 1;
+    }
+    .about-detail {
+      font-size: 15px; color: var(--label2);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 28px 20px 8px;
+      font-size: 13px; color: var(--label3);
+      text-align: center; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-avatar">🛠️</div>
+    <div>
+      <div class="header-name">Danzelote</div>
+      <div class="header-sub">Apps gratuitas hechas con ♥</div>
+    </div>
+  </div>
+
+  <!-- Apps -->
+  <div class="section">
+    <div class="section-title">Mis Apps</div>
+    <div class="section-group">
+
+      <a class="app-row" href="https://danzelote.github.io/PrintQuote" target="_blank" rel="noopener">
+        <img class="app-icon"
+          src="https://raw.githubusercontent.com/Danzelote/PrintQuote/22b837072322f8417a7d16a4aa3becb5f697d337/PrintQuote%20Icon.png"
+          alt="PrintQuote" />
+        <div class="app-info">
+          <div class="app-name">PrintQuote</div>
+          <div class="app-desc">Cotizador de impresiones 3D</div>
+        </div>
+        <span class="app-badge">Gratis</span>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="app-row" href="https://danzelote.github.io/BoardSave" target="_blank" rel="noopener">
+        <img class="app-icon"
+          src="https://raw.githubusercontent.com/Danzelote/BoardSave/main/icono.png"
+          alt="BoardSave" />
+        <div class="app-info">
+          <div class="app-name">BoardSave</div>
+          <div class="app-desc">Registro de sesiones de juegos de mesa</div>
+        </div>
+        <span class="app-badge">Gratis</span>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Links -->
+  <div class="section">
+    <div class="section-title">Encuéntrame</div>
+    <div class="about-group">
+
+      <a class="about-row" href="https://github.com/Danzelote" target="_blank" rel="noopener">
+        <div class="about-icon" style="background:#1a1a2e;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </div>
+        <div class="about-label">GitHub</div>
+        <div class="about-detail">@Danzelote</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="about-row" href="https://ko-fi.com/danzelot" target="_blank" rel="noopener">
+        <div class="about-icon" style="background:#FF5E5B;">
+          <span style="font-size:16px;">☕</span>
+        </div>
+        <div class="about-label">Ko-fi</div>
+        <div class="about-detail">Apoya el proyecto</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    Hecho con ♥ por Danzelote<br/>
+    Todas las apps son gratuitas y sin registro
+  </div>
+
+</div>
+</body>
+</html>
